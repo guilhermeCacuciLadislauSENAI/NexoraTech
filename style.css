@@ -1,0 +1,574 @@
+/* ================= 1. VARIÁVEIS CSS ================= */
+:root {
+    --cor-primaria: #2563eb;       /* Azul vibrante moderno */
+    --cor-primaria-hover: #1d4ed8;
+    --cor-secundaria: #0f172a;     /* Azul escuro (quase preto) para textos e fundos */
+    --cor-destaque: #38bdf8;       /* Azul claro para detalhes */
+    --cor-fundo: #f8fafc;          /* Cinza muito claro para o fundo geral */
+    --cor-texto: #475569;          /* Cinza escuro para leitura confortável */
+    --cor-texto-claro: #94a3b8;
+    --cor-branco: #ffffff;
+    
+    --fonte-principal: 'Inter', sans-serif;
+    --sombra-leve: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --sombra-media: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --raio-borda: 12px;
+}
+
+/* ================= 2. RESET GERAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; 
+    overflow-x: hidden; /* Prevenção extra contra scroll horizontal */
+}
+
+body {
+    font-family: var(--fonte-principal);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevenção extra contra scroll horizontal */
+}
+
+h1, h2, h3, h4 {
+    color: var(--cor-secundaria);
+    font-weight: 700;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= 3. COMPONENTES (Botões) ================= */
+.btn-primario {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primario:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ================= 4. CABEÇALHO (Header Clean) ================= */
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--cor-branco);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.cabecalho-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.6rem;
+    color: var(--cor-secundaria);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--cor-primaria);
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--cor-primaria);
+}
+
+.btn-contato-header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-contato-header:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-2px);
+}
+
+/* ================= 5. SEÇÕES BASE ================= */
+section {
+    padding: 100px 0;
+}
+
+section:nth-child(even) {
+    background-color: var(--cor-branco);
+}
+
+/* ================= 6. HERO SECTION (Banner) ================= */
+.hero {
+    background: linear-gradient(135deg, var(--cor-secundaria) 0%, #1e3a8a 100%);
+    color: var(--cor-branco);
+    text-align: center;
+    padding: 150px 20px;
+}
+
+.hero-conteudo {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h2 {
+    color: var(--cor-branco);
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+/* ================= 7. SOBRE NÓS ================= */
+.sobre .conteudo {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre .texto {
+    flex: 1;
+}
+
+.sobre h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.sobre p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.missao-box {
+    background-color: var(--cor-fundo);
+    padding: 25px;
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+    margin-top: 30px;
+}
+
+.missao-box h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.sobre .imagem {
+    flex: 1;
+}
+
+.sobre .imagem img {
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-media);
+}
+
+/* ================= 8. SERVIÇOS ================= */
+.servicos {
+    text-align: center;
+}
+
+.servicos h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-servico {
+    background: var(--cor-branco);
+    padding: 40px 30px;
+    border-radius: var(--raio-borda);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--sombra-leve);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.card-servico:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-media);
+    border-color: var(--cor-destaque);
+}
+
+.card-servico h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--cor-secundaria);
+}
+
+/* ================= 9. PREÇOS ================= */
+.precos h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.tabela-container {
+    overflow-x: auto; 
+    width: 100%;
+}
+
+.tabela-precos {
+    width: 100%;
+    min-width: 600px; /* Garante que a tabela não esmague os textos no celular */
+    border-collapse: collapse;
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-media);
+}
+
+.tabela-precos thead {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+}
+
+.tabela-precos th, .tabela-precos td {
+    padding: 20px;
+    text-align: left;
+}
+
+.tabela-precos th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.tabela-precos td {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabela-precos tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.tabela-precos td:first-child {
+    font-weight: 600;
+    color: var(--cor-secundaria);
+}
+
+.destaque-preco {
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+/* ================= 10. VÍDEO INSTITUCIONAL ================= */
+.video-institucional {
+    text-align: center;
+}
+
+.video-institucional h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.video-institucional p {
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-media);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ================= 11. PARCEIROS ================= */
+.parceiros {
+    text-align: center;
+    background-color: var(--cor-fundo);
+}
+
+.parceiros h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.lista-parceiros {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.parceiro-link {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--cor-branco);
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--sombra-leve);
+    transition: all 0.3s ease;
+}
+
+.parceiro-link:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    transform: translateY(-3px);
+}
+
+/* ================= 12. CONTATO ================= */
+.contato {
+    text-align: center;
+}
+
+.contato h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contato > p {
+    margin-bottom: 40px;
+}
+
+.form-contato {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--cor-branco);
+    padding: 40px;
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-media);
+    text-align: left;
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-grupo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--cor-secundaria);
+    font-size: 0.95rem;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    font-family: var(--fonte-principal);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ================= 13. RODAPÉ ================= */
+.rodape-moderno {
+    background-color: var(--cor-branco);
+    border-top: 1px solid #e2e8f0;
+    padding-top: 60px;
+    color: var(--cor-texto);
+}
+
+.rodape-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.rodape-coluna h3 {
+    color: var(--cor-secundaria);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.rodape-coluna.marca p {
+    margin-top: 15px;
+    line-height: 1.6;
+    max-width: 300px;
+    font-size: 0.95rem;
+}
+
+.rodape-coluna ul {
+    list-style: none;
+}
+
+.rodape-coluna ul li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.rodape-coluna.links a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.rodape-coluna.links a:hover {
+    color: var(--cor-primaria);
+    padding-left: 8px;
+}
+
+.rodape-bottom {
+    background-color: var(--cor-fundo);
+    padding: 20px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.btn-voltar-topo {
+    text-decoration: none;
+    color: var(--cor-primaria);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.btn-voltar-topo:hover {
+    color: var(--cor-primaria-hover);
+}
+
+/* ================= 14. MEDIA QUERIES (RESPONSIVIDADE UNIFICADA) ================= */
+@media (max-width: 768px) {
+    /* Ajustes Gerais */
+    section {
+        padding: 60px 0;
+    }
+
+    h2 {
+        font-size: 2rem !important; /* Reduz todos os títulos h2 em telas pequenas */
+    }
+
+    /* Cabeçalho */
+    .cabecalho-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .nav-menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 100px 20px;
+    }
+
+    /* Sobre Nós */
+    .sobre .conteudo {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    /* Rodapé */
+    .rodape-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .rodape-coluna.marca p {
+        margin: 15px auto 0;
+    }
+
+    .rodape-coluna.links a:hover {
+        padding-left: 0;
+    }
+
+    .bottom-content {
+        flex-direction: column-reverse;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    /* Contato Form */
+    .form-contato {
+        padding: 25px 20px;
+    }
+}
